@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack the project
+        run: |
+          unzip -q NerdyCaption-project.zip
+          cp -r NerdyCaption/app NerdyCaption/*.kts NerdyCaption/gradle.properties NerdyCaption/personal.keystore .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
